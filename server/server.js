@@ -418,33 +418,103 @@ app.post("/api/chat", async (req, res) => {
 
 // Start server
 const PORT = process.env.PORT || 5000;
+const MONGO_URI = (process.env.MONGO_URI || "")
+  .trim()
+  .replace(/^["']|["']$/g, "");
 
-if (process.env.MONGO_URI) {
-  mongoose.connect(process.env.MONGO_URI)
+const MONGO_STATES = {
+  0: "disconnected",
+  1: "connected",
+  2: "connecting",
+  3: "disconnecting",
+};
+
+let lastMongoError = null;
+
+function summarizeMongoError(error) {
+  const msg = String(error?.message || "");
+  if (/bad auth|authentication failed/i.test(msg)) {
+    return "Authentication failed - check MongoDB username/password in MONGO_URI.";
+  }
+  if (/ENOTFOUND|ECONNREFUSED|querySrv/i.test(msg)) {
+    return "MongoDB host unreachable - check cluster URL in MONGO_URI.";
+  }
+  if (/IP.*whitelist|server selection|timed out/i.test(msg)) {
+    return "Cannot reach MongoDB Atlas - allow 0.0.0.0/0 in Atlas Network Access.";
+  }
+  return error?.name || "MongoDB connection failed.";
+}
+
+if (MONGO_URI) {
+  mongoose
+    .connect(MONGO_URI, { serverSelectionTimeoutMS: 10000 })
     .then(() => {
+      lastMongoError = null;
       console.log("NOVA MongoDB Connected Successfully!");
     })
     .catch((error) => {
-      console.log("MongoDB Connection Error:", error.message);
+      lastMongoError = summarizeMongoError(error);
+      console.log("MongoDB Connection Error:", lastMongoError, `(${error.name})`);
     });
+
+  mongoose.connection.on("connected", () => {
+    lastMongoError = null;
+  });
+
+  mongoose.connection.on("error", (error) => {
+    lastMongoError = summarizeMongoError(error);
+    console.log("MongoDB Runtime Error:", lastMongoError, `(${error.name})`);
+  });
 } else {
+  lastMongoError = "MONGO_URI is not set in environment variables.";
   console.log("MONGO_URI not set - skipping MongoDB connection.");
 }
 
-  // Save or Update User Profile
+// Safe diagnostics endpoint (never exposes secrets)
+app.get("/api/status", (req, res) => {
+  const readyState = mongoose.connection.readyState;
+  res.json({
+    server: "ok",
+    mongo: {
+      configured: Boolean(MONGO_URI),
+      connected: readyState === 1,
+      state: MONGO_STATES[readyState] || "unknown",
+      lastError: readyState === 1 ? null : lastMongoError,
+    },
+    ai: {
+      openaiConfigured: Boolean((process.env.OPENAI_API_KEY || "").trim()),
+    },
+  });
+});
+
+// Save or Update User Profile
 app.post("/api/profile", async (req, res) => {
   try {
-    const { name, email, phone, address, bio, profileImage } = req.body;
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        message: lastMongoError || "Database is not connected yet. Please try again in a moment.",
+      });
+    }
 
-    if (!name || !email) {
+    const { name, email, phone, address, bio, profileImage } = req.body;
+    const normalizedEmail = String(email || "").trim().toLowerCase();
+
+    if (!name || !String(name).trim() || !normalizedEmail) {
       return res.status(400).json({
         message: "Name and email are required."
       });
     }
 
     const user = await User.findOneAndUpdate(
-      { email },
-      { name, email, phone, address, bio, profileImage },
+      { email: normalizedEmail },
+      {
+        name: String(name).trim(),
+        email: normalizedEmail,
+        phone,
+        address,
+        bio,
+        profileImage,
+      },
       { new: true, upsert: true, runValidators: true }
     );
 
@@ -464,15 +534,21 @@ app.post("/api/profile", async (req, res) => {
 // Get User Profile
 app.get("/api/profile", async (req, res) => {
   try {
-    const { email } = req.query;
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        message: lastMongoError || "Database is not connected yet. Please try again in a moment.",
+      });
+    }
 
-    if (!email) {
+    const normalizedEmail = String(req.query.email || "").trim().toLowerCase();
+
+    if (!normalizedEmail) {
       return res.status(400).json({
         message: "Email is required."
       });
     }
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: normalizedEmail });
 
     if (!user) {
       return res.status(404).json({

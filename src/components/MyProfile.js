@@ -14,14 +14,13 @@ function MyProfile() {
 
   const [isEditing, setIsEditing] = useState(false);
 
-  const [profile, setProfile] = useState({
+  const [profile, setProfile] = useState(() => ({
     name: "Keval Patel",
-    email: "keval@example.com",
+    email: localStorage.getItem("nova-profile-email") || "keval@example.com",
     phone: "9373568467",
     Address: "Nikol , Ahmedabad",
     bio: "AI Support Platform User"
-
-  });
+  }));
   const [profileImage, setProfileImage] = useState(
   localStorage.getItem("nova-profile-image") || ""
 );
@@ -41,10 +40,13 @@ const toggleTheme = () => {
 
   
   useEffect(() => {
+  const savedEmail =
+    localStorage.getItem("nova-profile-email") || "keval@example.com";
+
   const loadProfile = async () => {
     try {
       const response = await fetch(
-        `${API_BASE_URL}/api/profile?email=${encodeURIComponent(profile.email)}`
+        `${API_BASE_URL}/api/profile?email=${encodeURIComponent(savedEmail)}`
       );
 
       const data = await response.json();
@@ -60,6 +62,10 @@ const toggleTheme = () => {
 
         if (data.user.profileImage) {
           setProfileImage(data.user.profileImage);
+          localStorage.setItem("nova-profile-image", data.user.profileImage);
+        } else {
+          setProfileImage("");
+          localStorage.removeItem("nova-profile-image");
         }
       }
     } catch (error) {
@@ -68,7 +74,7 @@ const toggleTheme = () => {
   };
 
   loadProfile();
-}, [profile.email]);
+}, []);
 
 const handleProfileChange = (e) => {
   setProfile({
@@ -160,8 +166,28 @@ try {
 }
 
 if (!response.ok) {
-  throw new Error(data.message || "Profile save failed");
-} 
+  throw new Error(
+    data.error ? `${data.message}: ${data.error}` : data.message || "Profile save failed"
+  );
+}
+
+    if (data.user) {
+      setProfile({
+        name: data.user.name || "",
+        email: data.user.email || "",
+        phone: data.user.phone || "",
+        Address: data.user.address || "",
+        bio: data.user.bio || ""
+      });
+      if (data.user.email) {
+        localStorage.setItem("nova-profile-email", data.user.email);
+      }
+      if (data.user.profileImage) {
+        localStorage.setItem("nova-profile-image", data.user.profileImage);
+      } else {
+        localStorage.removeItem("nova-profile-image");
+      }
+    }
 
     setIsEditing(false);
     toast.success("Profile saved successfully in MongoDB!");
