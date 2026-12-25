@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../config";
 import "./MyProfile.css";
 
 function MyProfile() {
@@ -43,7 +44,7 @@ const toggleTheme = () => {
   const loadProfile = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/profile?email=${encodeURIComponent(profile.email)}`
+        `${API_BASE_URL}/api/profile?email=${encodeURIComponent(profile.email)}`
       );
 
       const data = await response.json();
@@ -131,7 +132,7 @@ const handleSave = async () => {
   
 
   try {
-    const response = await fetch("http://localhost:5000/api/profile", {
+    const response = await fetch(`${API_BASE_URL}/api/profile`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

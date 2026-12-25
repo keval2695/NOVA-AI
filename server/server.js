@@ -1,8 +1,11 @@
 const express = require("express");
+const fs = require("fs");
+const path = require("path");
 const pdfParse = require("pdf-parse");
 const cors = require("cors");
 const multer = require("multer");
 const ollama = require("ollama").default;
+const OpenAI = require("openai");
 const { PDFParse } = require("pdf-parse");
 const User = require("./models/User");
 
@@ -11,8 +14,11 @@ const mongoose = require("mongoose");
 
 const app = express();
 
+const uploadsDir = path.join(__dirname, "uploads");
+fs.mkdirSync(uploadsDir, { recursive: true });
+
 const upload = multer({
-  dest: "uploads/"
+  dest: uploadsDir
 });
 
 // Middleware
@@ -353,24 +359,49 @@ app.post("/api/chat", async (req, res) => {
       aiReply =
         "Hu to serious support assistant chu... pan thodi maja pan kari lau chu! 😂";
     } else {
-      // General questions go to Ollama AI
-      const response = await ollama.chat({
-        model: "smollm2:360m",
-        messages: [
-          {
-            role: "system",
-            content:
-              "You are NOVA, a friendly and helpful AI assistant. Answer clearly in English or Gujarati. Understand follow-up questions.",
-          },
-          ...(Array.isArray(messages) ? messages.slice(-10) : []),
-          {
-            role: "user",
-            content: message,
-          },
-        ],
-      });
+      // General questions use OpenAI when OPENAI_API_KEY is set (e.g. Render), otherwise local Ollama
+      const historyMessages = Array.isArray(messages)
+        ? messages
+            .slice(-10)
+            .filter(
+              (item) =>
+                item &&
+                (item.role === "user" || item.role === "assistant") &&
+                typeof item.content === "string"
+            )
+        : [];
 
-      aiReply = response.message.content;
+      const chatMessages = [
+        {
+          role: "system",
+          content:
+            "You are NOVA, a friendly and helpful AI assistant. Answer clearly in English or Gujarati. Understand follow-up questions.",
+        },
+        ...historyMessages,
+        {
+          role: "user",
+          content: message,
+        },
+      ];
+
+      if (process.env.OPENAI_API_KEY) {
+        const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+        const completion = await openai.chat.completions.create({
+          model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+          messages: chatMessages,
+        });
+
+        aiReply =
+          completion.choices[0]?.message?.content ||
+          "Sorry, I could not generate a reply.";
+      } else {
+        const response = await ollama.chat({
+          model: "smollm2:360m",
+          messages: chatMessages,
+        });
+
+        aiReply = response.message.content;
+      }
     }
 
     res.json({
@@ -386,15 +417,19 @@ app.post("/api/chat", async (req, res) => {
 });
 
 // Start server
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log("NOVA MongoDB Connected Successfully!");
-  })
-  .catch((error) => {
-    console.log("MongoDB Connection Error:", error.message);
-  });
+if (process.env.MONGO_URI) {
+  mongoose.connect(process.env.MONGO_URI)
+    .then(() => {
+      console.log("NOVA MongoDB Connected Successfully!");
+    })
+    .catch((error) => {
+      console.log("MongoDB Connection Error:", error.message);
+    });
+} else {
+  console.log("MONGO_URI not set - skipping MongoDB connection.");
+}
 
   // Save or Update User Profile
 app.post("/api/profile", async (req, res) => {

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import API_BASE_URL from "../config";
 import "./ChatWidget.css";
 
 function ChatWidget() {
@@ -231,7 +232,7 @@ const speech = new SpeechSynthesisUtterance(cleanText);
           formData.append("file", file);
 
           const uploadResponse = await fetch(
-            "http://localhost:5000/api/upload",
+            `${API_BASE_URL}/api/upload`,
             {
               method: "POST",
               body: formData,
@@ -288,7 +289,7 @@ const speech = new SpeechSynthesisUtterance(cleanText);
       // If customer is in Return Mode and enters Order ID
       if (returnMode && /^ORD\d+$/i.test(userText)) {
         const returnResponse = await fetch(
-          `http://localhost:5000/api/orders/${userText}/return`,
+          `${API_BASE_URL}/api/orders/${userText}/return`,
           {
             method: "POST",
           },
@@ -323,7 +324,7 @@ const speech = new SpeechSynthesisUtterance(cleanText);
       // Check whether customer entered a Payment ID
       if (/^PAY\d+$/i.test(userText)) {
         const paymentResponse = await fetch(
-          `http://localhost:5000/api/payments/${userText}`,
+          `${API_BASE_URL}/api/payments/${userText}`,
         );
 
         const paymentData = await paymentResponse.json();
@@ -358,7 +359,7 @@ const speech = new SpeechSynthesisUtterance(cleanText);
         //const orderData = await orderResponse.json();
 
         const orderResponse = await fetch(
-          `http://localhost:5000/api/orders/${userText}`,
+          `${API_BASE_URL}/api/orders/${userText}`,
         );
 
         const orderData = await orderResponse.json();
@@ -388,7 +389,7 @@ const speech = new SpeechSynthesisUtterance(cleanText);
         return;
       }
 
-      const response = await fetch("http://localhost:5000/api/chat", {
+      const response = await fetch(`${API_BASE_URL}/api/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
