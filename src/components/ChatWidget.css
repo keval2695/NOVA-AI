@@ -1416,3 +1416,63 @@ body,
   display: none;
   width: 0;
 }
+
+/* Mobile & Dynamic Viewport Fix: keep header and input bar fixed without page scrolling */
+.chat-widget {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+.nova-dashboard,
+.nova-main {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chat-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chat-footer {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 600px) {
+  .chat-footer {
+    padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+
+  .chat-footer .upload-btn,
+  .chat-footer .voice-button,
+  .chat-footer button.voice-button {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0;
+    font-size: 18px;
+  }
+
+  .chat-footer .message-composer input[type="text"] {
+    height: 40px;
+    padding: 0 11px;
+    font-size: 16px;
+  }
+
+  .chat-footer button.send-button {
+    height: 40px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}
