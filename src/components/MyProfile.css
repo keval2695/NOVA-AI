@@ -1,0 +1,608 @@
+
+/* ===== Main Profile Page ===== */
+
+.profile-page {
+  width: 100%;
+  min-height: 100vh;
+  height: auto;
+  box-sizing: border-box;
+
+  background: #f1f5fb;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== Page Heading ===== */
+
+.profile-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.profile-heading h1 {
+  font-size: 30px;
+  margin:  8px;
+  color: #172554;
+}
+  
+.profile-heading p {
+  color: #64748b;
+  margin: 0;
+  font-size: 15px;
+}
+
+/* ===== Common Cards ===== */
+
+.profile-card {
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e5eaf3;
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+/* ===== Profile Summary ===== */
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.profile-user-info {
+  flex: 1;
+  min-width: 180px;
+}
+
+.profile-user-info h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: #172554;
+}
+
+.profile-user-info p {
+  color: #64748b;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.profile-user-info span {
+  display: inline-block;
+  background: #dcfce7;
+  color: #15803d;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* ===== Buttons ===== */
+
+.edit-profile-btn,
+.cancel-btn {
+  min-height: 46px;
+  min-width: 140px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.edit-profile-btn {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: white;
+}
+
+.edit-profile-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #1d4ed8, #4338ca);
+}
+
+.cancel-btn {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.cancel-btn:hover {
+  background: #cbd5e1;
+}
+
+.back-btn {
+  min-width: 180px;
+}
+
+/* ===== Personal Information ===== */
+
+.profile-card > h2 {
+  margin: 0 0 25px;
+  color: #1e3a8a;
+  font-size: 22px;
+}
+
+.profile-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.profile-field {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 20px;
+  border: 1px solid #e5eaf3;
+  border-radius: 12px;
+  background: #f8faff;
+}
+
+.profile-field label {
+  display: block;
+  margin-bottom: 12px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile-field p {
+  margin: 0;
+  color: #1e293b;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Input Fields ===== */
+
+.profile-field input {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.profile-field input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ===== Save / Cancel Area ===== */
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+/* ===== DARK THEME ===== */
+
+.profile-page.dark-theme {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+.dark-theme .profile-heading h1,
+.dark-theme .profile-card > h2,
+.dark-theme .profile-user-info h2 {
+  color: #f1f5f9;
+}
+
+.dark-theme .profile-heading p,
+.dark-theme .profile-user-info p {
+  color: #94a3b8;
+}
+
+.dark-theme .profile-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.dark-theme .profile-field {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+.dark-theme .profile-field label {
+  color: #94a3b8;
+}
+
+.dark-theme .profile-field p {
+  color: #f1f5f9;
+}
+
+.dark-theme .profile-field input {
+  background: #111c30;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+.dark-theme .profile-field input::placeholder {
+  color: #94a3b8;
+}
+
+.dark-theme .cancel-btn {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+.dark-theme .cancel-btn:hover {
+  background: #475569;
+}
+
+/* ===== NOVA Profile Page Animation ===== */
+
+.profile-page {
+  animation: profileEnter 0.7s ease-out;
+}
+
+@keyframes profileEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive Design ===== */
+
+@media (max-width: 700px) {
+  .profile-page {
+    padding: 20px;
+  }
+
+  .profile-heading h1 {
+    font-size: 25px;
+  }
+
+  .profile-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .profile-summary .edit-profile-btn {
+    width: 100%;
+  }
+
+  .profile-details {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    padding: 20px;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+  }
+
+  .profile-actions button {
+    width: 100%;
+  }
+
+  .back-btn {
+    width: 100%;
+  }
+}
+/* Fix Profile Page Scrolling */
+
+html,
+body {
+  min-height: 100%;
+  height: auto;
+  overflow-y: auto !important;
+}
+
+#root,
+.App {
+  min-height: 100vh;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.profile-page {
+  min-height: 100vh;
+  height: auto !important;
+  overflow-x: hidden;
+  overflow-y: visible !important;
+  padding-bottom: 50px;
+  box-sizing: border-box;
+}
+/* Hide Scrollbar but Keep Scrolling */
+
+html,
+body,
+#root,
+.App,
+.profile-page {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#root::-webkit-scrollbar,
+.App::-webkit-scrollbar,
+.profile-page::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.field-error {
+  display: block;
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.profile-photo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-avatar {
+  overflow: hidden;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.profile-upload-btn {
+  background: #2563eb;
+  color: white;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-upload-btn:hover {
+  background: #1d4ed8;
+}
+
+.profile-field textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  resize: vertical;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.profile-field textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.12);
+}
+
+.dark-theme .profile-field textarea {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #475569;
+}
+
+.dark-theme .profile-field textarea::placeholder {
+  color: #94a3b8;
+}
+
+.dark-theme .profile-field textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+
+/* ===== NOVA Premium Profile Design ===== */
+
+.profile-page {
+  padding: 35px 40px 50px;
+  background: linear-gradient(135deg, #f0f4ff, #f8faff);
+  transition: background 0.3s ease;
+}
+
+/* Heading */
+
+.profile-heading {
+  margin-bottom: 30px;
+}
+
+.profile-heading h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.profile-heading p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* Premium Cards */
+
+.profile-card {
+  border-radius: 20px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 10px 35px rgba(37, 99, 235, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+  box-shadow: 0 15px 40px rgba(37, 99, 235, 0.10);
+}
+
+/* Profile Avatar */
+
+.profile-avatar {
+  width: 115px;
+  height: 115px;
+  border: 4px solid white;
+  box-shadow: 0 0 0 4px #dbeafe,
+              0 10px 25px rgba(37, 99, 235, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.profile-avatar:hover {
+  transform: scale(1.05);
+}
+
+/* User Name */
+
+.profile-user-info h2 {
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+/* Information Cards */
+
+.profile-field {
+  border-radius: 15px;
+  padding: 22px;
+  transition: all 0.25s ease;
+}
+
+.profile-field:hover {
+  transform: translateY(-3px);
+  border-color: #bfdbfe;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.07);
+}
+
+.profile-field label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.profile-field p {
+  font-weight: 600;
+}
+
+/* Input and Textarea */
+
+.profile-field input,
+.profile-field textarea {
+  border-radius: 11px;
+  transition: all 0.2s ease;
+}
+
+.profile-field input:focus,
+.profile-field textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+/* Buttons */
+
+.edit-profile-btn,
+.cancel-btn,
+.profile-upload-btn {
+  border-radius: 11px;
+  transition: all 0.25s ease;
+}
+
+.edit-profile-btn {
+  box-shadow: 0 5px 15px rgba(79, 70, 229, 0.2);
+}
+
+.edit-profile-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+}
+
+.profile-upload-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Dark Theme */
+
+.profile-page.dark-theme {
+  background: linear-gradient(135deg, #0b1120, #111c35);
+}
+
+.dark-theme .profile-card {
+  background: #17243b;
+  border-color: #293a56;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.dark-theme .profile-field {
+  background: #101b30;
+  border-color: #293a56;
+}
+
+.dark-theme .profile-field:hover {
+  border-color: #6366f1;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.12);
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .profile-page {
+    padding: 22px 15px 35px;
+  }
+
+  .profile-heading h1 {
+    font-size: 27px;
+  }
+
+  .profile-card {
+    border-radius: 16px;
+  }
+
+  .profile-avatar {
+    width: 100px;
+    height: 100px;
+  }
+}
