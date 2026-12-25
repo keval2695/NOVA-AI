@@ -408,7 +408,12 @@ app.post("/api/chat", async (req, res) => {
       reply: aiReply, 
     });
   } catch (error) {
-    console.error("Chat Error:", error);
+    lastAiError = {
+      status: error?.status || null,
+      code: error?.code || error?.error?.code || null,
+      type: error?.type || error?.name || "Error",
+    };
+    console.error("Chat Error:", error?.status || "", error?.code || "", error?.message || error);
 
     res.status(500).json({
       error: "Something went wrong with NOVA",
@@ -430,19 +435,38 @@ const MONGO_STATES = {
 };
 
 let lastMongoError = null;
+let lastAiError = null;
+
+function redactSecrets(text) {
+  return String(text || "")
+    .replace(/mongodb(\+srv)?:\/\/[^\s'"]+/gi, "mongodb://[redacted]")
+    .replace(/sk-[A-Za-z0-9_-]+/g, "sk-[redacted]")
+    .replace(/[a-z0-9.-]+\.mongodb\.net/gi, "[cluster].mongodb.net")
+    .slice(0, 260);
+}
 
 function summarizeMongoError(error) {
-  const msg = String(error?.message || "");
-  if (/bad auth|authentication failed/i.test(msg)) {
+  const combined = [
+    error?.message,
+    error?.cause?.message,
+    error?.reason?.error?.message,
+  ]
+    .filter(Boolean)
+    .join(" | ");
+
+  if (/bad auth|authentication failed/i.test(combined)) {
     return "Authentication failed - check MongoDB username/password in MONGO_URI.";
   }
-  if (/ENOTFOUND|ECONNREFUSED|querySrv/i.test(msg)) {
-    return "MongoDB host unreachable - check cluster URL in MONGO_URI.";
+  if (/ENOTFOUND|ECONNREFUSED|querySrv/i.test(combined)) {
+    return "MongoDB host unreachable - " + redactSecrets(combined);
   }
-  if (/IP.*whitelist|server selection|timed out/i.test(msg)) {
-    return "Cannot reach MongoDB Atlas - allow 0.0.0.0/0 in Atlas Network Access.";
+  if (/tls|ssl|alert number 80|internal error/i.test(combined)) {
+    return "TLS/SSL handshake failed (often Atlas IP access missing 0.0.0.0/0 or paused cluster) - " + redactSecrets(combined);
   }
-  return error?.name || "MongoDB connection failed.";
+  if (/IP.*whitelist|server selection|timed out/i.test(combined)) {
+    return "Cannot reach MongoDB Atlas - " + redactSecrets(combined);
+  }
+  return redactSecrets(combined) || error?.name || "MongoDB connection failed.";
 }
 
 if (MONGO_URI) {
@@ -477,12 +501,15 @@ app.get("/api/status", (req, res) => {
     server: "ok",
     mongo: {
       configured: Boolean(MONGO_URI),
+      schemeValid: /^mongodb(\+srv)?:\/\//i.test(MONGO_URI),
+      isAtlasSrv: /^mongodb\+srv:\/\//i.test(MONGO_URI),
       connected: readyState === 1,
       state: MONGO_STATES[readyState] || "unknown",
       lastError: readyState === 1 ? null : lastMongoError,
     },
     ai: {
       openaiConfigured: Boolean((process.env.OPENAI_API_KEY || "").trim()),
+      lastError: lastAiError,
     },
   });
 });
