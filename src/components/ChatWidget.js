@@ -479,7 +479,7 @@ function ChatWidget({
     } catch (error) {
       console.error("Chat Error:", error);
       appendBotReply({
-        text: "Sorry, NOVA could not reach the AI service right now. Try keyword queries like hello, ORD1001, or PAY1002.",
+        text: "Sorry, NOVA could not reach the AI service right now.",
         toolLabel: "NOVA connection",
         toolStatus: "error",
       });
