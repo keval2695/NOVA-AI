@@ -58,15 +58,6 @@ const SIM_FLOWS = {
   },
 };
 
-const STACK = [
-  { name: "React 19", role: "Interactive SPA & Router" },
-  { name: "Express 5", role: "REST API & File Uploads" },
-  { name: "MongoDB Atlas", role: "Persistent User Profiles" },
-  { name: "Web Speech API", role: "Voice Input & Text-to-Speech" },
-  { name: "OpenAI / Ollama", role: "Cloud & Local AI Fallback" },
-  { name: "Render Blueprint", role: "Automated Dual Deploy" },
-];
-
 function FeaturesPage({ theme, toggleTheme, motionPaused }) {
   const heroRef = useRef(null);
   const [orbState, setOrbState] = useState("idle");
@@ -101,7 +92,7 @@ function FeaturesPage({ theme, toggleTheme, motionPaused }) {
             not just chat.
           </h1>
           <p className="fp-sub ms-appear ms-appear-soft" style={{ "--d": "0.34s" }}>
-            Test NOVA&apos;s interactive voice orb, structured order/payment cards, and full-stack architecture before jumping into the live assistant.
+            Test NOVA&apos;s interactive voice orb and structured order, payment, and return cards before jumping into the live assistant.
           </p>
           <div className="fp-hero-actions ms-appear ms-appear-soft" style={{ "--d": "0.48s" }}>
             <Link to="/chat" className="ms-btn ms-btn-solid lp-cta-btn">
@@ -176,22 +167,6 @@ function FeaturesPage({ theme, toggleTheme, motionPaused }) {
                 </button>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Tech Stack */}
-      <section className="fp-section">
-        <div className="fp-container">
-          <h2 className="fp-h2">Full-stack architecture</h2>
-          <p className="fp-muted">Clean separation between the React frontend, Express API, and MongoDB persistence.</p>
-          <div className="fp-stack-grid">
-            {STACK.map((item) => (
-              <div key={item.name} className="fp-stack-card">
-                <div className="fp-stack-name">{item.name}</div>
-                <div className="fp-stack-role">{item.role}</div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

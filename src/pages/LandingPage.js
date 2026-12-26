@@ -28,8 +28,8 @@ const PREVIEW_ORDER = {
 
 const FAQS = [
   {
-    q: "Can I talk to NOVA using voice?",
-    a: "Yes. Tap the microphone button to dictate your question using Web Speech API, and listen to any reply with built-in voice playback.",
+    q: "Can I upload images or PDFs for support?",
+    a: "Yes. Attach an order screenshot, receipt, or PDF directly inside the chat composer and NOVA processes it alongside your question.",
   },
   {
     q: "Which live support flows work right out of the box?",
@@ -153,7 +153,7 @@ function LandingPage({ theme, toggleTheme, motionPaused }) {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="lp-badge-star">
               <path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z" />
             </svg>
-            <span>AI Customer Support Platform</span>
+            <span>AI Support Platform</span>
           </div>
 
           <h1 className="lp-h1">
@@ -188,10 +188,10 @@ function LandingPage({ theme, toggleTheme, motionPaused }) {
           <div className="lp-stat ms-appear ms-appear-soft" style={{ "--d": "0.94s" }}>
             <span className="lp-stat-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
               </svg>
             </span>
-            <span>Instant text &amp; voice support</span>
+            <span>Instant AI chat and voice support</span>
           </div>
           <div className="lp-stat ms-appear ms-appear-soft" style={{ "--d": "1.06s" }}>
             <span className="lp-stat-icon">
@@ -304,9 +304,9 @@ function LandingPage({ theme, toggleTheme, motionPaused }) {
               )}
               <div className="lp-card-scrim" />
               <div className="lp-card-content">
-                <h3>Smart file &amp; receipt uploads</h3>
-                <p>Attach images or PDFs right inside chat to share receipts, invoices, or order screenshots.</p>
-                <span className="lp-card-link">Try Upload in Chat</span>
+                <h3>Smart AI &amp; file uploads</h3>
+                <p>Ask general questions or attach receipts, screenshots, and PDFs directly inside chat.</p>
+                <span className="lp-card-link">Open Chat</span>
               </div>
             </Link>
 

@@ -1,0 +1,456 @@
+/* NOVA AI — Custom Liquid-Glass Profile Save / Validation Popup */
+
+.nova-psm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 6, 12, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: psmFadeIn 0.22s ease-out both;
+}
+
+.nova-app[data-theme="light"] .nova-psm-backdrop {
+  background: rgba(15, 23, 42, 0.34);
+}
+
+.nova-psm-card {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 408px);
+  padding: 30px 26px 24px;
+  border-radius: 26px;
+  background: rgba(12, 16, 26, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  text-align: center;
+  color: var(--ink);
+  animation: psmCardIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.nova-app[data-theme="light"] .nova-psm-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow:
+    0 24px 64px rgba(15, 23, 42, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.nova-psm-card.is-error {
+  animation: psmCardIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) both, psmShake 0.42s ease 0.18s;
+}
+
+.nova-psm-aura {
+  position: absolute;
+  top: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 170px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0.46;
+  filter: blur(28px);
+}
+
+.nova-psm-card.is-success .nova-psm-aura {
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.52) 0%, transparent 72%);
+}
+
+.nova-psm-card.is-error .nova-psm-aura {
+  background: radial-gradient(circle, rgba(248, 113, 113, 0.48) 0%, transparent 72%);
+}
+
+.nova-app[data-theme="light"] .nova-psm-aura {
+  opacity: 0.28;
+}
+
+.nova-psm-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.nova-app[data-theme="light"] .nova-psm-close {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.nova-psm-close:hover {
+  background: var(--surface-elev);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.nova-psm-badge {
+  position: relative;
+  z-index: 1;
+  width: 68px;
+  height: 68px;
+  margin: 4px auto 16px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+
+.nova-psm-card.is-success .nova-psm-badge {
+  background: rgba(52, 211, 153, 0.1);
+  border-color: rgba(52, 211, 153, 0.28);
+  color: var(--success);
+}
+
+.nova-psm-card.is-error .nova-psm-badge {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: var(--danger);
+}
+
+.nova-psm-svg {
+  width: 58px;
+  height: 58px;
+}
+
+.nova-psm-ring-bg {
+  stroke: currentColor;
+  opacity: 0.16;
+}
+
+.nova-psm-ring {
+  stroke: currentColor;
+  stroke-dasharray: 164;
+  stroke-dashoffset: 164;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: psmDrawRing 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+.nova-psm-mark {
+  stroke: currentColor;
+  stroke-dasharray: 44;
+  stroke-dashoffset: 44;
+  animation: psmDrawMark 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.34s forwards;
+}
+
+.nova-psm-dot {
+  fill: currentColor;
+  opacity: 0;
+  animation: psmPopIn 0.22s ease 0.5s forwards;
+}
+
+.nova-psm-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.nova-psm-message {
+  position: relative;
+  z-index: 1;
+  margin: 8px auto 0;
+  max-width: 320px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.nova-psm-account {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 18px 0 0;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--surface-elev);
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.nova-psm-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0ea5e9 0%, #4f46e5 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nova-psm-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nova-psm-account-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nova-psm-account-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nova-psm-account-email {
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nova-psm-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.nova-psm-btn {
+  flex: 1;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nova-psm-btn:active {
+  transform: scale(0.97);
+}
+
+.nova-psm-btn:focus-visible,
+.nova-psm-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nova-psm-btn.primary {
+  background: linear-gradient(135deg, #0ea5e9 0%, #4f46e5 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 26px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.nova-psm-btn.primary:hover {
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  transform: translateY(-1px);
+}
+
+.nova-psm-btn.danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(239, 68, 68, 0.28);
+}
+
+.nova-psm-btn.danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(239, 68, 68, 0.38);
+}
+
+.nova-psm-btn.ghost {
+  background: var(--surface-elev);
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.nova-psm-btn.ghost:hover {
+  border-color: var(--border-strong);
+}
+
+.nova-psm-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nova-app[data-theme="light"] .nova-psm-progress-track {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.nova-psm-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--success), var(--accent));
+  transform-origin: left center;
+  animation: psmDrain linear forwards;
+}
+
+.nova-psm-progress-bar.paused {
+  animation-play-state: paused;
+}
+
+/* Inline spinner for Save button in-flight state */
+.nova-save-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  animation: psmSpin 0.65s linear infinite;
+}
+
+@keyframes psmFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes psmCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes psmShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  55% {
+    transform: translateX(4px);
+  }
+  80% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes psmDrawRing {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes psmDrawMark {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes psmPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes psmDrain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes psmSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Respect paused motion and OS reduced-motion */
+.nova-psm-backdrop.psm-still,
+.nova-psm-backdrop.psm-still .nova-psm-card,
+.nova-psm-backdrop.psm-still .nova-psm-ring,
+.nova-psm-backdrop.psm-still .nova-psm-mark,
+.nova-psm-backdrop.psm-still .nova-psm-dot {
+  animation: none !important;
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nova-psm-backdrop,
+  .nova-psm-card,
+  .nova-psm-ring,
+  .nova-psm-mark,
+  .nova-psm-dot {
+    animation: none !important;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .nova-psm-backdrop {
+    align-items: flex-end;
+    padding: 14px 14px max(18px, env(safe-area-inset-bottom));
+  }
+
+  .nova-psm-card {
+    padding: 26px 20px 22px;
+    border-radius: 24px;
+  }
+
+  .nova-psm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .nova-psm-btn {
+    width: 100%;
+    flex: none;
+  }
+}

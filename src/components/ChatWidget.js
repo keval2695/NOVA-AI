@@ -846,7 +846,7 @@ function ChatWidget({
                 </h1>
 
                 <p className="nova-welcome-sub nova-enter-soft" style={{ "--d": "0.46s" }}>
-                  Track orders, verify payments, request refunds, or ask NOVA anything.
+                  Track orders, verify payments, request refunds, or chat with NOVA anytime.
                 </p>
 
                 <div className="nova-spotlight-grid nova-enter-soft" style={{ "--d": "0.56s" }}>
@@ -918,9 +918,7 @@ function ChatWidget({
                       style={{ background: "rgba(251,191,36,0.14)", color: "var(--warn)" }}
                     >
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                        <polyline points="17 8 12 3 7 8" />
-                        <line x1="12" y1="3" x2="12" y2="15" />
+                        <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
                       </svg>
                     </div>
                     <div className="nova-spot-title">Upload File</div>

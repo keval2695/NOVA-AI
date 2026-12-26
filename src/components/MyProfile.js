@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef } from "react";
-import { toast } from "react-toastify";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import API_BASE_URL from "../config";
 import { GradientWaves } from "./NovaCanvas";
+import ProfileStatusModal from "./ProfileStatusModal";
 import "./MyProfile.css";
 
 function MyProfile({ theme, toggleTheme, motionPaused }) {
@@ -11,6 +11,9 @@ function MyProfile({ theme, toggleTheme, motionPaused }) {
   const tiltRef = useRef(null);
 
   const [isEditing, setIsEditing] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [statusModal, setStatusModal] = useState(null);
+  const closeModal = useCallback(() => setStatusModal(null), []);
   const [profile, setProfile] = useState(() => ({
     name: localStorage.getItem("nova-profile-name") || "Keval Patel",
     email: localStorage.getItem("nova-profile-email") || "keval@example.com",
@@ -95,30 +98,47 @@ function MyProfile({ theme, toggleTheme, motionPaused }) {
     e.target.value = "";
   };
 
+  const openValidationError = (title, message, fieldId) => {
+    setStatusModal({
+      variant: "error",
+      title,
+      message,
+      primaryLabel: "Fix field",
+      onPrimary: () => {
+        setStatusModal(null);
+        setTimeout(() => document.getElementById(fieldId)?.focus(), 40);
+      },
+      secondaryLabel: "Close",
+    });
+  };
+
   const handleSave = async () => {
+    if (saving) return;
+
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const phonePattern = /^[0-9]{10}$/;
 
     if (!profile.name.trim()) {
-      toast.error("Please enter your full name.");
+      openValidationError("Name required", "Enter your full name before saving.", "pf-name");
       return;
     }
 
     if (!emailPattern.test(profile.email)) {
-      toast.error("Please enter a valid email address.");
+      openValidationError("Invalid email", "Enter a valid email address like name@example.com.", "pf-email");
       return;
     }
 
     if (!phonePattern.test(profile.phone)) {
-      toast.error("Mobile number must contain exactly 10 digits.");
+      openValidationError("Invalid phone number", "Mobile number must contain exactly 10 digits.", "pf-phone");
       return;
     }
 
     if (!profile.Address.trim()) {
-      toast.error("Please enter your Address.");
+      openValidationError("Address required", "Enter your address before saving.", "pf-address");
       return;
     }
 
+    setSaving(true);
     try {
       const response = await fetch(`${API_BASE_URL}/api/profile`, {
         method: "POST",
@@ -139,7 +159,7 @@ function MyProfile({ theme, toggleTheme, motionPaused }) {
         data = JSON.parse(responseText);
       } catch {
         throw new Error(
-          `Server returned HTML instead of JSON. Status: ${response.status}.`
+          `Server returned an unexpected response (status ${response.status}).`
         );
       }
 
@@ -150,6 +170,10 @@ function MyProfile({ theme, toggleTheme, motionPaused }) {
             : data.message || "Profile save failed"
         );
       }
+
+      const savedName = data.user?.name || profile.name;
+      const savedEmail = data.user?.email || profile.email;
+      const savedImage = data.user ? data.user.profileImage || "" : profileImage;
 
       if (data.user) {
         setProfile({
@@ -172,10 +196,44 @@ function MyProfile({ theme, toggleTheme, motionPaused }) {
         }
       }
 
+      const savedInitials =
+        savedName
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((p) => p[0].toUpperCase())
+          .join("") || "K";
+
       setIsEditing(false);
-      toast.success("Profile saved successfully in MongoDB!");
+      setStatusModal({
+        variant: "success",
+        title: "Profile saved",
+        message: "Your details are updated and synced with MongoDB.",
+        detailName: savedName,
+        detail: savedEmail,
+        initials: savedInitials,
+        avatar: savedImage,
+        primaryLabel: "Go to chat",
+        onPrimary: () => {
+          setStatusModal(null);
+          navigate("/chat");
+        },
+        secondaryLabel: "Done",
+      });
     } catch (error) {
-      toast.error("Error saving profile: " + error.message);
+      setStatusModal({
+        variant: "error",
+        title: "Save failed",
+        message: error.message || "Could not reach the server. Check your connection and try again.",
+        primaryLabel: "Try again",
+        onPrimary: () => {
+          setStatusModal(null);
+          setTimeout(() => handleSave(), 40);
+        },
+        secondaryLabel: "Dismiss",
+      });
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -446,6 +504,7 @@ function MyProfile({ theme, toggleTheme, motionPaused }) {
               <button
                 type="button"
                 className="nova-profile-ghost-btn"
+                disabled={saving}
                 onClick={() => setIsEditing(false)}
               >
                 Cancel
@@ -453,14 +512,29 @@ function MyProfile({ theme, toggleTheme, motionPaused }) {
               <button
                 type="button"
                 className="nova-btn-shine nova-edit-cta"
+                disabled={saving}
+                aria-busy={saving}
                 onClick={handleSave}
               >
-                Save changes
+                {saving ? (
+                  <>
+                    <span className="nova-save-spinner" aria-hidden="true" />
+                    Saving...
+                  </>
+                ) : (
+                  "Save changes"
+                )}
               </button>
             </div>
           )}
         </section>
       </div>
+
+      <ProfileStatusModal
+        modal={statusModal}
+        onClose={closeModal}
+        motionPaused={motionPaused}
+      />
     </div>
   );
 }
