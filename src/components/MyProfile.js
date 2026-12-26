@@ -246,6 +246,13 @@ function MyProfile({ theme, toggleTheme, motionPaused }) {
               className="nova-profile-ghost-btn"
               onClick={() => navigate("/")}
             >
+              Home
+            </button>
+            <button
+              type="button"
+              className="nova-profile-ghost-btn"
+              onClick={() => navigate("/chat")}
+            >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 <path d="M19 12H5m7 7-7-7 7-7" />
               </svg>

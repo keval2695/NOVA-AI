@@ -557,6 +557,32 @@ function ChatWidget({
           <div className="nova-nav-heading">Workspace</div>
           <button
             type="button"
+            className="nova-nav-btn"
+            onClick={() => {
+              setShowSidebar(false);
+              navigate("/");
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+            </svg>
+            <span>Home showcase</span>
+          </button>
+          <button
+            type="button"
+            className="nova-nav-btn"
+            onClick={() => {
+              setShowSidebar(false);
+              navigate("/features");
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z" />
+            </svg>
+            <span>Features &amp; lab</span>
+          </button>
+          <button
+            type="button"
             className="nova-nav-btn active"
             onClick={() => setShowSidebar(false)}
           >

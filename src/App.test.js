@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import App from "./App";
 
-test("renders NOVA Assistant heading", () => {
+test("renders NOVA landing page CTA", () => {
   render(<App />);
-  expect(screen.getByText(/NOVA Assistant/i)).toBeInTheDocument();
+  expect(screen.getAllByText(/Launch NOVA Chat/i)[0]).toBeInTheDocument();
 });

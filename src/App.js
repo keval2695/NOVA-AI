@@ -1,12 +1,22 @@
 import React, { useState, useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./styles/nova-theme.css";
 import "./App.css";
 
+import LandingPage from "./pages/LandingPage";
+import FeaturesPage from "./pages/FeaturesPage";
 import ChatWidget from "./components/ChatWidget";
 import MyProfile from "./components/MyProfile";
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 function App() {
   const [theme, setTheme] = useState(() => {
@@ -33,6 +43,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <div
         className={`nova-app ${motionPaused ? "nova-motion-paused" : ""}`}
         data-theme={theme}
@@ -51,6 +62,26 @@ function App() {
         <Routes>
           <Route
             path="/"
+            element={
+              <LandingPage
+                theme={theme}
+                toggleTheme={toggleTheme}
+                motionPaused={motionPaused}
+              />
+            }
+          />
+          <Route
+            path="/features"
+            element={
+              <FeaturesPage
+                theme={theme}
+                toggleTheme={toggleTheme}
+                motionPaused={motionPaused}
+              />
+            }
+          />
+          <Route
+            path="/chat"
             element={
               <ChatWidget
                 theme={theme}
@@ -72,6 +103,7 @@ function App() {
               />
             }
           />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
     </BrowserRouter>
