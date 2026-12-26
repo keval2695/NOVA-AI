@@ -56,19 +56,13 @@ const SIM_FLOWS = {
       refundStatus: "Pending",
     },
   },
-  gujarati: {
-    tab: "Gujarati Chat",
-    prompt: "kem cho",
-    chip: "Language detect · Gujarati",
-    reply: "Hu majama chu! Tame kem cho? NOVA ma tamaru swagat che — order, payment, ke koi pan sawal puchhi shako cho.",
-  },
 };
 
 const STACK = [
   { name: "React 19", role: "Interactive SPA & Router" },
   { name: "Express 5", role: "REST API & File Uploads" },
   { name: "MongoDB Atlas", role: "Persistent User Profiles" },
-  { name: "Web Speech API", role: "EN / GU Voice Input & TTS" },
+  { name: "Web Speech API", role: "Voice Input & Text-to-Speech" },
   { name: "OpenAI / Ollama", role: "Cloud & Local AI Fallback" },
   { name: "Render Blueprint", role: "Automated Dual Deploy" },
 ];

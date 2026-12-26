@@ -8,7 +8,7 @@ import "./ChatWidget.css";
 
 const ORB_LABELS = {
   idle: "Online — tap orb to preview voice states",
-  listening: "Listening — speak English or Gujarati",
+  listening: "Listening — speak your question",
   thinking: "Thinking — querying NOVA engine",
   speaking: "Speaking — live voice playback",
 };
@@ -50,7 +50,6 @@ function ChatWidget({
   const [message, setMessage] = useState("");
   const [isListening, setIsListening] = useState(false);
   const [voiceSecs, setVoiceSecs] = useState(0);
-  const [voiceLanguage, setVoiceLanguage] = useState("en-IN");
   const [speakingIndex, setSpeakingIndex] = useState(null);
   const [loading, setLoading] = useState(false);
   const [activeToolLabel, setActiveToolLabel] = useState("NOVA engine");
@@ -191,7 +190,7 @@ function ChatWidget({
     }
 
     const recognition = new SpeechRecognition();
-    recognition.lang = voiceLanguage;
+    recognition.lang = "en-IN";
     recognition.continuous = false;
     recognition.interimResults = true;
 
@@ -246,7 +245,7 @@ function ChatWidget({
       ""
     );
     const speech = new SpeechSynthesisUtterance(cleanText);
-    speech.lang = voiceLanguage;
+    speech.lang = "en-IN";
     speech.rate = 1;
     speech.pitch = 1;
     speech.volume = 1;
@@ -480,7 +479,7 @@ function ChatWidget({
     } catch (error) {
       console.error("Chat Error:", error);
       appendBotReply({
-        text: "Sorry, NOVA could not reach the AI service right now. Try keyword queries like hello, kem cho, ORD1001, or PAY1002.",
+        text: "Sorry, NOVA could not reach the AI service right now. Try keyword queries like hello, ORD1001, or PAY1002.",
         toolLabel: "NOVA connection",
         toolStatus: "error",
       });
@@ -666,42 +665,9 @@ function ChatWidget({
             </svg>
             <span>Return / refund</span>
           </button>
-          <button
-            type="button"
-            className="nova-nav-btn"
-            onClick={() => {
-              setShowSidebar(false);
-              sendMessage("kem cho");
-            }}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" />
-            </svg>
-            <span>Gujarati chat</span>
-          </button>
         </div>
 
         <div className="nova-sidebar-footer">
-          <div className="nova-pref-row">
-            <span>Voice</span>
-            <div className="nova-segment-track" role="group" aria-label="Voice language">
-              <button
-                type="button"
-                className={`nova-segment-btn ${voiceLanguage === "en-IN" ? "active" : ""}`}
-                onClick={() => setVoiceLanguage("en-IN")}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                className={`nova-segment-btn ${voiceLanguage === "gu-IN" ? "active" : ""}`}
-                onClick={() => setVoiceLanguage("gu-IN")}
-              >
-                GU
-              </button>
-            </div>
-          </div>
-
           <div className="nova-pref-row">
             <span>Theme</span>
             <div className="nova-segment-track" role="group" aria-label="Theme">
@@ -777,7 +743,7 @@ function ChatWidget({
                 </span>
               </div>
               <div className="nova-header-sub">
-                English &amp; Gujarati support
+                AI support assistant
               </div>
             </div>
           </div>
@@ -880,7 +846,7 @@ function ChatWidget({
                 </h1>
 
                 <p className="nova-welcome-sub nova-enter-soft" style={{ "--d": "0.46s" }}>
-                  Track orders, verify payments, request refunds, or chat naturally in English &amp; Gujarati.
+                  Track orders, verify payments, request refunds, or ask NOVA anything.
                 </p>
 
                 <div className="nova-spotlight-grid nova-enter-soft" style={{ "--d": "0.56s" }}>
@@ -945,18 +911,20 @@ function ChatWidget({
                     type="button"
                     className="nova-spotlight-card"
                     onPointerMove={handleSpotMove}
-                    onClick={() => sendMessage("kem cho")}
+                    onClick={() => fileInputRef.current?.click()}
                   >
                     <div
                       className="nova-spot-icon"
                       style={{ background: "rgba(251,191,36,0.14)", color: "var(--warn)" }}
                     >
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" />
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
                       </svg>
                     </div>
-                    <div className="nova-spot-title">Gujarati Chat</div>
-                    <div className="nova-spot-sub">Ask &quot;kem cho&quot;</div>
+                    <div className="nova-spot-title">Upload File</div>
+                    <div className="nova-spot-sub">Attach image or PDF</div>
                   </button>
                 </div>
               </section>
